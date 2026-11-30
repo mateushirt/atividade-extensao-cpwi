@@ -229,3 +229,13 @@ function update_graph_info() {
 }
 
 function month_format(month) { return `${meses_ano[month.slice(-2) - 1]}/${month.slice(0, 4)}`; }
+
+// Envia os dados da leitura do hidrômetro para o localStorage
+const reading_form_element = document.getElementById('reading-form');
+if (reading_form_element) {
+	reading_form_element.addEventListener('submit', (event) => {
+		event.preventDefault();
+
+		// VERIFICAR: fazer funcionar
+	});
+}

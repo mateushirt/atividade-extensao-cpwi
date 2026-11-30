@@ -19,7 +19,7 @@ header.segment-header {
         display: flex;
     }
 
-    & .return-button a span {
+    & .return-button a svg {
         color: var(--branco);
         font-size: 22pt;
     }
