@@ -1,31 +1,22 @@
 // VERIFICAR: Jogar essas funções em arquivos .js separados, está virando um espaguete
 
 const meses_ano = [ 'jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez' ];
-let current_house = 0;
+let current_house = houses[sessionStorage.getItem("current_house")].house_number;
+let current_house_name = houses[sessionStorage.getItem("current_house")].house_name;
+let current_house_index = sessionStorage.getItem("current_house");
 
 // Retira o logo da associação se identificar que está utilizando a imagem de placeholder (sem logo)
-verify_logo();
-function verify_logo() {
-	const logo_element = document.querySelector('#logo');
-	if (logo_element && logo_element.src.endsWith('img/placeholder.jpg')) { logo_element.style.display = 'none'; }
-}
+const logo_element = document.querySelector('#logo');
+if(logo_element && logo_element.src.endsWith('img/placeholder.jpg')) { logo_element.style.display = 'none'; }
 
-// Informações do localStorage
-localStorage.clear(); // Usado por enquanto, só para ficar limpando o localStorage enquanto desenvolvo. Tem que ser retirado depois
-const houses = houses_information();
-function houses_information(){
-	const saved_info = localStorage.getItem('houses');
-
-	if (saved_info) { return JSON.parse(saved_info); }
-
-	// Se chegou aqui, pega das informações do dados.js, transforma em string e joga no localStorage
-	save_houses(houses_data);
-	return houses_data;
-}
-
-function save_houses(houses) {
-	const info_to_save = JSON.stringify(houses);
-	localStorage.setItem('houses', info_to_save);
+const house_number_elements = document.querySelectorAll('.house_number');
+if (house_number_elements) { for (var i = 0; i < house_number_elements.length; i++) { house_number_elements[i].innerHTML = current_house; }}
+const house_name_elements = document.querySelectorAll('.house_name');
+if (house_name_elements) {
+	for (var i = 0; i < house_name_elements.length; i++) {
+		if(current_house_name === null) { house_name_elements[i].innerHTML = 'Casa'; }
+		else { house_name_elements[i].innerHTML = current_house_name; }
+	}
 }
 
 // Atualiza os passos para realizar a leitura do hidrômetro
@@ -95,27 +86,28 @@ if(reading_label_element && reading_input_element) {
 
 // Essa função é a que faz os inputs "pularem" de um para o outro ao digitar um valor na hora de fazer a medição
 const input_elements = document.querySelectorAll('.numero[type=\'number\']');
-input_elements.forEach((input, index) => {
-	input.addEventListener('input', (event) => {
-		if (input.value.length >= input.maxLength && index + 1 < 4) {
-			input_elements[index + 1].focus();
-		}
-
-		if (index == input_elements.length - 1 || input_elements[-1].value >= 0 || input_elements[-1].value != '') {
-			document.querySelectorAll('.primary')[0].disabled = false;
-		}
+if(input_elements) {
+	input_elements.forEach((input, index) => {
+		input.addEventListener('input', (event) => {
+			if (input.value.length >= input.maxLength && index + 1 < 4) { input_elements[index + 1].focus(); }
+			
+			if (index == input_elements.length - 1 || input_elements[-1].value >= 0 || input_elements[-1].value != '') {
+				document.querySelectorAll('.primary')[0].disabled = false;
+			}
+		})
 	})
-})
-
-update_historic_info();
-update_graph_info();
+}
 
 // Atualiza os dados do histórico
+const graph_element = document.querySelector('.bar-graph');
+const bills_element = document.querySelector('#bills');
+if(graph_element && bills_element) {
+	update_historic_info();
+	update_graph_info();
+}
+
 function update_historic_info() {
-	const bills_element = document.querySelector('#bills');
-	if(!bills_element) { return; }
-	
-	const readings = houses[current_house].readings;
+	const readings = houses[current_house_index].readings;
 	const number_boxes_elements = document.querySelectorAll('.number-box');
 	const number_boxes_span_elements = [
 		number_boxes_elements[0].querySelector('span'),
@@ -172,10 +164,7 @@ function update_historic_info() {
 }
 
 function update_graph_info() {
-	const graph_element = document.querySelector('.bar-graph');
-	if(!graph_element) { return; }
-
-	const readings = houses[current_house].readings.slice(-6);
+	const readings = houses[current_house_index].readings.slice(-6);
 	const total_months = readings.length;
 	var greater_reading_consumption = 0;
 	var greater_reading_month = 0;
@@ -238,4 +227,26 @@ if (reading_form_element) {
 
 		// VERIFICAR: fazer funcionar
 	});
+}
+
+// Lê os dados do formulário de login
+const login_form_element = document.getElementById('login-form');
+if (login_form_element) {
+	login_form_element.addEventListener('submit', (event) => {
+		event.preventDefault();
+
+		const form_data = new FormData(login_form_element);
+		const informed_house = Number(form_data.get('house_number'));
+		const informed_password = form_data.get('house_password');
+
+		const house_index = houses.findIndex(house => house.house_number === informed_house && house.password == informed_password);
+
+		if (house_index === -1) {
+			// VERIFICAR: Mostrar mensagem de falha no login
+			alert('Informações de login incorretas');
+		} else {
+			sessionStorage.setItem('current_house', house_index);
+			location.href = 'index.html';
+		}
+	})
 }

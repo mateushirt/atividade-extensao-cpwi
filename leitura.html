@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles/styles.css">
     <link rel="stylesheet" href="styles/segment-style.css">
-    <title>Página inicial</title>
+    <title>Leitura</title>
 
     <!-- Dados que vão ir ao localStorage -->
-    <script src="dados.js"></script>
+    <script src="scripts/dados.js"></script>
+    <script src="scripts/localstorage.js"></script>
 </head>
 <body>
     <header class="segment-header">
@@ -36,10 +37,10 @@
                 <img src="img/hidrometro.jpg" alt="">
 
                 <div class="numeros-medidor">
-                    <input type="number" class="numero" value="" pattern="-" maxlength="1" inputmode="numeric" onfocus="this.select(); this.value = '';" required>
-                    <input type="number" class="numero" value="" pattern="-" maxlength="1" inputmode="numeric" onfocus="this.select(); this.value = '';" required>
-                    <input type="number" class="numero" value="" pattern="-" maxlength="1" inputmode="numeric" onfocus="this.select(); this.value = '';" required>
-                    <input type="number" class="numero" value="" pattern="-" maxlength="1" inputmode="numeric" onfocus="this.select(); this.value = '';" required>
+                    <input type="number" class="numero" value="" placeholder="-" maxlength="1" inputmode="numeric" onfocus="this.select(); this.value = '';" required>
+                    <input type="number" class="numero" value="" placeholder="-" maxlength="1" inputmode="numeric" onfocus="this.select(); this.value = '';" required>
+                    <input type="number" class="numero" value="" placeholder="-" maxlength="1" inputmode="numeric" onfocus="this.select(); this.value = '';" required>
+                    <input type="number" class="numero" value="" placeholder="-" maxlength="1" inputmode="numeric" onfocus="this.select(); this.value = '';" required>
                 </div>
 
                 <div class="button-row">
@@ -73,8 +74,8 @@
             <div class="reading-info">
                 <div class="house-info">
                     <span class="house">
-                        Casa 321
-                        <span class="house-nickname">(Nome da casa aqui)</span>
+                        Casa <span class="house_number">000</span>
+                        <span class="house-nickname">(<span class="house_name">Casa</span>)</span>
                     </span>
                 </div>
                 <div class="row">
@@ -104,6 +105,7 @@
         </section>
     </main>
 
-    <script src="interaction.js"></script>
+    <script src="scripts/interaction.js"></script>
+    <script src="scripts/localstorage.js"></script>
 </body>
 </html>

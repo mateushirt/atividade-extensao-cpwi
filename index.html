@@ -5,22 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#222222">
     <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/homepage.css">
     <title>Página inicial</title>
 
+    <!-- VERIFICAR: Fazer e colocar um favicon para o site -->
+
     <!-- Dados que vão ir ao localStorage -->
-    <script src="dados.js"></script>
+    <script src="scripts/dados.js"></script>
+    <script src="scripts/localstorage.js"></script>
 </head>
 <body>
     <header class="homepage-header">
         <img src="img/placeholder.jpg" id="logo" alt="Logo da associação">
         <div class="house-info">
             <strong>Fatura de Água</strong>
-            <p>Casa 321</p>
-            <p>Nome da casa aqui</p>
+            <p class="house_number">Casa 321</p>
+            <p class="house_name">Nome da casa aqui</p>
         </div>
 
         <div class="logout-button" title="Sair da casa selecionada">
-            <a href="PLACEHOLDER"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="30px" width="30px" fill="#e3e3e3"><path d="M5,21q-0.83,0-1.41-0.59T3,19V5Q3,4.17 3.59,3.59T5,3h7V5H5V19h7v2H5Zm11-4l-1.38-1.45L17.18,13H9V11h8.18L14.63,8.45L16,7l5,5l-5,5Z"/></a>
+            <a href="login.html" onclick="logout();"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="30px" width="30px" fill="#e3e3e3"><path d="M5,21q-0.83,0-1.41-0.59T3,19V5Q3,4.17 3.59,3.59T5,3h7V5H5V19h7v2H5Zm11-4l-1.38-1.45L17.18,13H9V11h8.18L14.63,8.45L16,7l5,5l-5,5Z"/></a>
         </div>
     </header>
 
@@ -43,6 +47,6 @@
         </nav>
     </main>
 
-    <script src="interaction.js"></script>
+    <script src="scripts/interaction.js"></script>
 </body>
 </html>

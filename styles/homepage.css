@@ -1,0 +1,73 @@
+header.homepage-header {
+    background-color: var(--cor-principal);
+    padding: 50px 20px 20px 20px;
+    width: 100%;
+
+    & * {
+        display: inline-block;
+        color: var(--branco);
+        font-size: 11pt;
+    }
+
+    & img {
+        border: 1px solid var(--preto);
+        height: 50px;
+        width: 110px;
+    }
+
+    & div.house-info * {
+        margin-left: 20px;
+        line-height: 5px;
+        display: block;
+    }
+
+    & .logout-button a svg {
+        color: var(--branco);
+        font-size: 22pt;
+        position: absolute; /* VERIFICAR: Mudar para não ser absolute */
+        right: 45px;
+        top: 60px;
+    }
+}
+
+.homepage-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    display: flex;
+    gap: 10px;
+}
+
+.homepage-button {
+    margin-bottom: 50px;
+    flex-basis: 330px;
+    list-style: none;
+    height: 140px;
+
+    & a { text-decoration: none; }
+    
+    & img {
+        border: 1px solid black;
+        border-radius: 10px;
+        height: 180px;
+        width: 330px;
+        width: 100%;
+    }
+    
+    & h2 {
+        text-shadow: var(--preto) 1px 1px 20px, var(--preto) -1px -1px 20px;
+        color: var(--branco);
+        text-decoration: none;
+        position: relative;
+        font-size: 18pt;
+        left: 20px;
+        top: -65px;
+        width: 100%;
+    }
+
+    *:focus-visible { outline: none; }
+
+    & a:focus-visible img {
+        outline: 2px dashed var(--cor-principal);
+        outline-offset: 5px;
+    }
+}

@@ -1,7 +1,13 @@
 const houses_data = [
 	{
+		"house_number": 0,
+		"house_name": "ADMINISTRADOR",
+		"password": "123456"
+	},
+	{
 		"house_number": 123,
 		"house_name": null,
+		"password": '123456',
 		"initial_reading": "0000",
 		"readings": [
 			{ "month": "2025-12", "hydrometer_numbers": "0014", "consumption_m3": 14, "value_cents": 4720, "status": "confirmed", "photo": null },
@@ -21,6 +27,7 @@ const houses_data = [
 	{
 		"house_number": 321,
 		"house_name": "SIT SILVEIRA",
+		"password": '123456',
 		"initial_reading": "0000",
 		"readings": [
 			{ "month": "2026-06", "hydrometer_numbers": "0008", "consumption_m3": 8, "value_cents": 2800, "status": "confirmed", "photo": null },
@@ -34,6 +41,7 @@ const houses_data = [
 	{
 		"house_number": 456,
 		"house_name": "CH SANTA RITA",
+		"password": '123456',
 		"initial_reading": "2310",
 		"readings": [
 			{ "month": "2026-02", "hydrometer_numbers": "2331", "consumption_m3": 21, "value_cents": 8080, "status": "confirmed", "photo": null },
@@ -51,6 +59,7 @@ const houses_data = [
 	{
 		"house_number": 567,
 		"house_name": null,
+		"password": '123456',
 		"initial_reading": "2460",
 		"readings": [
 			{ "month": "2026-11", "hydrometer_numbers": "2480", "consumption_m3": 20, "value_cents": 7600, "status": "confirmed", "photo": null }

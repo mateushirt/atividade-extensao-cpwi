@@ -6,10 +6,11 @@
     <meta name="theme-color" content="#222222">
     <link rel="stylesheet" href="styles/styles.css">
 	<link rel="stylesheet" href="styles/segment-style.css">
-    <title>Página inicial</title>
+    <title>Histórico e Pagamento</title>
 	
 	<!-- Dados que vão ir ao localStorage -->
-    <script src="dados.js"></script>
+    <script src="scripts/dados.js"></script>
+    <script src="scripts/localstorage.js"></script>
 </head>
 <body>
     <header class="segment-header">
@@ -20,7 +21,7 @@
 
             <div class="segment-info">
                 <span class="step-title">Histórico e Pagamento</span>
-                <span class="step-info">Casa 321 (Nome da casa aqui)</span>
+                <span class="step-info"><span class="house_number">000</span> (<span class="house_name">Casa</span>)</span>
             </div>
         </div>
 
@@ -65,6 +66,6 @@
 		</section>
     </main>
 
-    <script src="interaction.js"></script>
+    <script src="scripts/interaction.js"></script>
 </body>
 </html>
