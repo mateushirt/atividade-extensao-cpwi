@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#222222">
     <link rel="stylesheet" href="styles/styles.css">
     <link rel="stylesheet" href="styles/loginpage.css">
+    <link rel="icon" href="img/icon.svg" type="image/svg">
     <title>Login</title>
 
     <!-- Dados que vão ir ao localStorage -->
@@ -15,7 +16,12 @@
 <body>
     <main>
         <div id="login-title">
+            <img src="img/icon.svg" width="50" alt="">
             <h1>Fatura de Água</h1>
+        </div>
+
+        <div class="img">
+            <img src="img/community.png" alt="">
         </div>
 
         <form id="login-form">
@@ -27,9 +33,19 @@
                 ✳️ Senha
                 <input type="password" name="house_password" id="house_password_input">
             </label>
-            <button class="primary" type="submit">Enviar</button>
+
+            <div class="error-message" hidden>
+                <p>Número da casa ou senha incorretos</p>
+            </div>
+
+            <button class="primary" type="submit">Entrar</button>
         </form>
     </main>
+
+    <aside>
+        <img src="img/icon.svg" alt="">
+        <h1>Fatura de Água</h1>
+    </aside>
 
     <script src="scripts/interaction.js"></script>
 </body>

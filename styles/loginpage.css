@@ -1,12 +1,23 @@
 #login-title {
+    color: var(--cor-principal);
     text-align: center;
     line-height: 0.8;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
 
     & h1 { font-size: 40px; }
+    & img {
+        border: 1px solid var(--cor-principal);
+        border-radius: 999px;
+    }
 }
 
 #login-form {
     border: 2px solid var(--cor-principal);
+    background-color: var(--branco);
     border-radius: 15px;
     max-width: 600px;
     min-width: 400px;
@@ -17,11 +28,6 @@
     flex-direction: column;
     align-items: center;
     display: flex;
-
-    & * {
-        display: block;
-        margin: 0 auto;
-    }
 
     & label {
         margin-bottom: 20px;
@@ -49,4 +55,104 @@
     }
 
     & button { margin-top: 30px; }
+}
+
+.img {
+    text-align: center;
+
+    & img {
+        margin: -5px auto;
+        max-width: 400px;
+        opacity: 60%;
+        width: 80vw;
+    }
+}
+
+.error-message {
+    background-color: color-mix(in srgb, var(--erro) 15%, transparent);
+    border: 2px solid var(--erro);
+    border-radius: 5px;
+    color: var(--erro);
+    font-weight: 500;
+    padding: 0 20px;
+}
+
+aside {
+    animation: sumir 2s ease-out;
+    background-color: var(--cor-principal);
+    color: var(--branco);
+    position: absolute;
+    height: 100%;
+    width: 100%;
+
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    visibility: hidden;
+    gap: 15px;
+    top: 0;
+    left: 0;
+
+    & img {
+        animation: diminuir_tamanho 1s ease-out 10ms;
+        height: 50px;
+        width: 50px;
+    }
+
+    & h1 {
+        animation: mover_direita 1s ease-out 10ms;
+        font-size: 30px;
+    }
+}
+
+@keyframes diminuir_tamanho {
+    from {
+        width: 80px;
+        height: 80px;
+    }
+
+    to {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+@keyframes mover_direita {
+    from {
+        margin-left: -100px;
+        color: transparent;
+        opacity: 0%;
+    }
+
+    50% {
+        background-image: linear-gradient(90deg, transparent, var(--branco));
+        -webkit-background-clip: text;
+        color: transparent;
+        opacity: 75%;
+    }
+
+    to {
+        background-image: linear-gradient(90deg, var(--branco), var(--branco));
+        -webkit-background-clip: text;
+        margin-left: 0;
+        opacity: 100%;
+    }
+}
+
+@keyframes sumir {
+    from {
+        visibility: visible;
+        opacity: 100%;
+        display: flex;
+    }
+
+    50% {
+        visibility: visible;
+        opacity: 100%;
+    }
+
+    60% {
+        visibility: hidden;
+        opacity: 0%;
+    }
 }

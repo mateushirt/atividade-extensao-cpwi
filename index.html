@@ -6,9 +6,8 @@
     <meta name="theme-color" content="#222222">
     <link rel="stylesheet" href="styles/styles.css">
     <link rel="stylesheet" href="styles/homepage.css">
+    <link rel="icon" href="img/icon.svg" type="image/svg">
     <title>Página inicial</title>
-
-    <!-- VERIFICAR: Fazer e colocar um favicon para o site -->
 
     <!-- Dados que vão ir ao localStorage -->
     <script src="scripts/dados.js"></script>
@@ -19,8 +18,8 @@
         <img src="img/placeholder.jpg" id="logo" alt="Logo da associação">
         <div class="house-info">
             <strong>Fatura de Água</strong>
-            <p class="house_number">Casa 321</p>
             <p class="house_name">Nome da casa aqui</p>
+            <p class="house_number">Casa 321</p>
         </div>
 
         <div class="logout-button" title="Sair da casa selecionada">
@@ -30,7 +29,7 @@
 
     <main>
         <nav>
-            <ul class="homepage-buttons">
+            <ul id="homepage-buttons">
                 <li class="homepage-button">
                     <a href="leitura.html">
                         <img src="img/fazer_leitura.jpg" alt="">

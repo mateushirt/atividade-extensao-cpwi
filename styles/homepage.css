@@ -30,7 +30,7 @@ header.homepage-header {
     }
 }
 
-.homepage-buttons {
+#homepage-buttons {
     flex-direction: row;
     flex-wrap: wrap;
     display: flex;

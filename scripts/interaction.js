@@ -1,13 +1,62 @@
 // VERIFICAR: Jogar essas funções em arquivos .js separados, está virando um espaguete
 
 const meses_ano = [ 'jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez' ];
-let current_house = houses[sessionStorage.getItem("current_house")].house_number;
-let current_house_name = houses[sessionStorage.getItem("current_house")].house_name;
-let current_house_index = sessionStorage.getItem("current_house");
+
+// Lê os dados do formulário de login
+const login_form_element = document.getElementById('login-form');
+if (login_form_element) {
+	login_form_element.addEventListener('submit', (event) => {
+		event.preventDefault();
+
+		const form_data = new FormData(login_form_element);
+		const informed_house = Number(form_data.get('house_number'));
+		const informed_password = form_data.get('house_password');
+
+		const house_index = houses.findIndex(house => house.house_number === informed_house && house.password == informed_password);
+
+		if (house_index === -1) {
+			const error_message_element = document.querySelector('.error-message');
+			error_message_element.style.display = 'block';
+		} else {
+			sessionStorage.setItem('current_house', house_index);
+			location.href = 'index.html';
+		}
+	})
+}
+
+if(!sessionStorage.getItem("current_house") && !login_form_element) { location.href = 'login.html'; }
+const current_house = houses[sessionStorage.getItem("current_house")].house_number;
+const current_house_name = houses[sessionStorage.getItem("current_house")].house_name;
+const current_house_index = sessionStorage.getItem("current_house");
 
 // Retira o logo da associação se identificar que está utilizando a imagem de placeholder (sem logo)
 const logo_element = document.querySelector('#logo');
-if(logo_element && logo_element.src.endsWith('img/placeholder.jpg')) { logo_element.style.display = 'none'; }
+if(logo_element) {
+	if(logo_element.src.endsWith('img/placeholder.jpg')) { logo_element.style.display = 'none'; }
+	if(current_house_name === "ADMINISTRADOR" && current_house === 0) {
+		const home_buttons_element = document.getElementById('homepage-buttons');
+		home_buttons_element.innerHTML = `
+			<li class="homepage-button">
+				<a href="cadastro.html">
+					<img src="img/cadastro_casas.jpg" alt="">
+					<h2>Cadastro de Casas</h2>
+				</a>
+			</li>
+			<li class="homepage-button">
+				<a href="faturas_pendentes.html">
+					<img src="img/faturas_pendentes.jpg" alt="">
+					<h2>Faturas Pendentes</h2>
+				</a>
+			</li>
+			<li class="homepage-button">
+				<a href="leitura_manual.html">
+					<img src="img/leitura_manual.jpg" alt="">
+					<h2>Leitura Manual</h2>
+				</a>
+			</li>
+		`
+	}
+}
 
 const house_number_elements = document.querySelectorAll('.house_number');
 if (house_number_elements) { for (var i = 0; i < house_number_elements.length; i++) { house_number_elements[i].innerHTML = current_house; }}
@@ -229,24 +278,7 @@ if (reading_form_element) {
 	});
 }
 
-// Lê os dados do formulário de login
-const login_form_element = document.getElementById('login-form');
-if (login_form_element) {
-	login_form_element.addEventListener('submit', (event) => {
-		event.preventDefault();
-
-		const form_data = new FormData(login_form_element);
-		const informed_house = Number(form_data.get('house_number'));
-		const informed_password = form_data.get('house_password');
-
-		const house_index = houses.findIndex(house => house.house_number === informed_house && house.password == informed_password);
-
-		if (house_index === -1) {
-			// VERIFICAR: Mostrar mensagem de falha no login
-			alert('Informações de login incorretas');
-		} else {
-			sessionStorage.setItem('current_house', house_index);
-			location.href = 'index.html';
-		}
-	})
+function logout() {
+	sessionStorage.clear();
+	href.location = 'login.html';
 }
