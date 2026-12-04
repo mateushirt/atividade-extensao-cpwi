@@ -1,5 +1,3 @@
-// Informações do localStorage
-localStorage.clear(); // Usado por enquanto, só para ficar limpando o localStorage enquanto desenvolvo. Tem que ser retirado depois
 const houses = houses_information();
 function houses_information(){
 	const saved_info = localStorage.getItem('houses');

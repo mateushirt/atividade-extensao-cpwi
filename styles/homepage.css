@@ -41,6 +41,7 @@ header.homepage-header {
     margin-bottom: 50px;
     flex-basis: 330px;
     list-style: none;
+    cursor: pointer;
     height: 140px;
 
     & a { text-decoration: none; }
@@ -69,5 +70,10 @@ header.homepage-header {
     & a:focus-visible img {
         outline: 2px dashed var(--cor-principal);
         outline-offset: 5px;
+    }
+
+    &:nth-child(4){
+        opacity: .25;     
+        &:hover { opacity: 1; }
     }
 }

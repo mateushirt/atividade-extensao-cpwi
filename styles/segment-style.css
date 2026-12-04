@@ -330,16 +330,8 @@ header.segment-header {
     }
 
     & .bar.pending {
-        border: 2px dashed var(--cor-secundaria);
-        background-color: var(--branco);
-        border-left: none;
-
-        &::before {
-            content: 'em análise';
-            color: var(--cor-secundaria);
-            font-size: 13px;
-            position: absolute;;
-        }
+        background: repeating-linear-gradient(45deg, transparent, transparent 5px, var(--pendente) 5px, var(--pendente) 10px);
+        border-radius: 0 7px 7px 0;
     }
 
     & .data {
