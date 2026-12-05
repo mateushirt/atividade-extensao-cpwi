@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/segment-style.css">
+    <link rel="icon" href="img/icon.svg" type="image/svg">
+    <title>Cadastro de casas</title>
+
+    <!-- Dados que vão ir ao localStorage -->
+    <script src="scripts/dados.js"></script>
+    <script src="scripts/localstorage.js"></script>
+</head>
+<body>
+    <header class="segment-header admin-page">
+        <div class="row">
+            <div class="return-button" title="Voltar para a tela inicial">
+                <a href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="30px" width="30px" fill="#F7F7F7"><path d="M7.83,13l5.6,5.6L12,20L4,12l8-8l1.43,1.4L7.83,11H20v2H7.83Z"/></a>
+            </div>
+
+            <div class="segment-info">
+                <span class="step-title">Faturas pendentes</span>
+                <span class="step-info">Ver as pendências de faturas</span>
+            </div>
+        </div>
+
+        <div class="progress-bar admin-page">
+            <div class="complete"></div>
+        </div>
+    </header>
+
+    <main>
+		<section class="container">
+			<h3>Pendentes de confirmação</h3>
+			<div id="pending-bills">
+                <!-- Não há faturas pendentes -->
+                 jan-2026
+
+                 <div class="reading-info">
+                     <div class="house-info">
+                        <span class="house">
+                            <span class="house_number">000</span>
+                            <span class="house-nickname">(<span class="house_name">Casa</span>)</span>
+                        </span>
+                    </div>
+                    <div class="row">
+                        <table>
+                            <tr>
+                                <th>Leitura</th>
+                                <td><span id="hydrometer-number">0000</span></td>
+                            </tr>
+                            <tr>
+                                <th>Consumo</th>
+                                <td><span id="consumption-m3">0</span> m³</td>
+                            </tr>
+                            <tr>
+                                <th>Estimativa de valor*</th>
+                                <td><span id="bill-value">R$ 0,00</span></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="button-row">
+                        <button class="secondary icon-button admin-page">❌️</button>
+                        <button class="primary icon-button admin-page">✅️</button>
+                    </div>
+                </div>
+            </div>
+		</section>
+
+		<section class="container">
+			<h3>Pendentes de pagamento</h3>
+			<div id="pending-payments">Não há faturas pendentes</div>
+		</section>
+    </main>
+
+    <script src="scripts/interaction.js"></script>
+    <script src="scripts/localstorage.js"></script>
+    <script src="scripts/update_info.js"></script>
+</body>
+</html>

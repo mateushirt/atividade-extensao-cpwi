@@ -13,29 +13,61 @@
     <script src="scripts/localstorage.js"></script>
 </head>
 <body>
-    <header class="segment-header">
+    <header class="segment-header admin-page">
         <div class="row">
             <div class="return-button" title="Voltar para a tela inicial">
                 <a href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="30px" width="30px" fill="#F7F7F7"><path d="M7.83,13l5.6,5.6L12,20L4,12l8-8l1.43,1.4L7.83,11H20v2H7.83Z"/></a>
             </div>
 
             <div class="segment-info">
-                <span class="step-title">Fazer a leitura</span>
-                <span class="step-info">Passo 1 de 2 - Número no hidrômetro</span>
+                <span class="step-title">Cadastro de casas</span>
+                <span class="step-info">Incluir as informações da casa</span>
             </div>
         </div>
 
-        <div class="progress-bar">
+        <div class="progress-bar admin-page">
             <div class="complete"></div>
-            <div class="incomplete"></div>
         </div>
     </header>
 
     <main>
-		Cadastro
+        <img src="img/casa.jpg" alt="">
+
+		<form id="register-form">
+            <label for="register-house-number-input">
+                Número da casa
+                <input type="number" name="register-house-number-input" id="register-house-number-input" min="0" max="999">
+            </label>
+            
+            <label for="register-house-name-input">
+                Nome da casa
+                <input type="text" name="register-house-name-input" id="register-house-name-input" required>
+            </label>
+            
+            <label for="register-password-input">
+                Senha
+                <input type="text" name="register-password-input" id="register-password-input" required>
+            </label>
+            
+            <label for="">
+                Número atual do hidrômetro
+                <div class="numeros-medidor">
+                    <input type="number" class="numero" name="number-1-input" value="" placeholder="-" maxlength="1" inputmode="numeric" onfocus="this.select(); this.value = '';" required>
+                    <input type="number" class="numero" name="number-2-input" value="" placeholder="-" maxlength="1" inputmode="numeric" onfocus="this.select(); this.value = '';" required>
+                    <input type="number" class="numero" name="number-3-input" value="" placeholder="-" maxlength="1" inputmode="numeric" onfocus="this.select(); this.value = '';" required>
+                    <input type="number" class="numero" name="number-4-input" value="" placeholder="-" maxlength="1" inputmode="numeric" onfocus="this.select(); this.value = '';" required>
+                </div>
+            </label>
+
+            <div class="button-row">
+                <button class="secondary admin-page" type="button" onclick="location.href='index.html';">Cancelar</button>
+                <button class="primary admin-page" type="submit">Cadastrar casa</button>
+            </div>
+        </form>
     </main>
 
     <script src="scripts/interaction.js"></script>
     <script src="scripts/localstorage.js"></script>
+    <script src="scripts/update_info.js"></script>
 </body>
 </html>

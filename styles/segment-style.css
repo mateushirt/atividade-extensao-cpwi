@@ -14,6 +14,8 @@ header.segment-header {
 
     & * { font-size: 11pt; }
 
+    &.admin-page { background-color: var(--cor-administrador-principal); }
+
     & .row {
         align-items: center;
         display: flex;
@@ -54,60 +56,67 @@ header.segment-header {
             flex: 1;
         }
     }
+
+    & .progress-bar.admin-page {
+        .incomplete { background-color: var(--cor-administrador-secundaria); }
+    }
+}
+
+img {
+    margin-inline: auto;
+    margin-top: 15px;
+    display: block;
+    height: 180px;
+    width: 280px;
 }
 
 .step { margin-top: 15px; }
 
 .step.read {
-    & img {
-        margin-inline: auto;
-        margin-top: 15px;
-        display: block;
-        height: 180px;
-        width: 280px;
-    }
-
     & p {
         width: fit-content;
         max-width: 80vw;
         font-size: 14pt;
         margin: 0 auto;
     }
+}
 
-    & .numeros-medidor {
-        text-align: center;
-        margin: 30px;
+.numeros-medidor {
+    text-align: center;
+    margin: 30px;
+
+    justify-content: center;
+    flex-direction: row;
+    
+    & .numero {
+        /* Tirar as setinhas do input number. Tem que estar nesta ordem! */
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: textfield;
+        &::-webkit-outer-spin-button, &::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+        font-family: monospace, 'Courier New', Courier;
+        outline: 2px dashed transparent;
+        border: 1px solid var(--preto);
+        border-radius: 10px;
+        color: var(--preto);
+        margin-right: 2px;
+        font-weight: bold;
+        padding: 5px 15px;
+        font-size: 40pt;
+        cursor: pointer;
+        width: 60px;
+
+        &:focus-visible {
+            outline: 2px dashed var(--cor-principal);
+            background-color: var(--preto);
+            color: var(--branco);
+            outline-offset: 2px;
+            transition: 10ms;
+        }
         
-        & .numero {
-            /* Tirar as setinhas do input number. Tem que estar nesta ordem! */
-            appearance: none;
-            -webkit-appearance: none;
-            -moz-appearance: textfield;
-            &::-webkit-outer-spin-button, &::-webkit-inner-spin-button { -webkit-appearance: none; }
-
-            font-family: monospace, 'Courier New', Courier;
-            outline: 2px dashed transparent;
-            border: 1px solid var(--preto);
-            border-radius: 10px;
-            color: var(--preto);
-            margin-right: 2px;
-            font-weight: bold;
-            padding: 5px 15px;
-            font-size: 40pt;
-            cursor: pointer;
-            width: 60px;
-
-            &:focus-visible {
-                outline: 2px dashed var(--cor-principal);
-                background-color: var(--preto);
-                color: var(--branco);
-                outline-offset: 2px;
-                transition: 10ms;
-            }
-            
-            &::selection {
-                background-color: var(--preto);
-            }
+        &::selection {
+            background-color: var(--preto);
         }
     }
 }
@@ -177,52 +186,6 @@ header.segment-header {
         }
     }
 
-    & .reading-info {
-        border: 2px solid var(--cor-principal);
-        border-radius: 10px;
-        margin: 40px auto;
-        padding: 10px;
-        width: 400px;
-
-        & .house-info {
-            margin-bottom: 10px;
-
-            & .house { font-weight: bold; }
-            & .house-nickname { font-weight: normal; }
-        }
-
-        & .row {
-            display: inline-flex;
-
-            & img {
-                border: 2px solid var(--cor-secundaria);
-                border-radius: 8px;
-                align-self: center;
-                margin-right: 20px;
-                height: 70px;
-                width: 70px;
-            }
-
-            & table {
-                border-collapse: collapse;
-                width: 5px;
-            }
-
-            & th {
-                font-weight: bold;
-                text-align: left;
-                min-width: 140px;
-                font-size: 10pt;
-            }
-
-            & td {
-                font-weight: normal;
-                text-align: right;
-                min-width: 140px;
-            }
-        }
-    }
-
     & small {
         margin: 20px auto 20px auto;
         text-align: justify;
@@ -232,6 +195,52 @@ header.segment-header {
         font-size: 8pt;
         display: block;
         width: 80vw;
+    }
+}
+
+.reading-info {
+    border: 2px solid var(--cor-principal);
+    border-radius: 10px;
+    margin: 40px auto;
+    padding: 10px;
+    width: 400px;
+
+    & .house-info {
+        margin-bottom: 10px;
+
+        & .house { font-weight: bold; }
+        & .house-nickname { font-weight: normal; }
+    }
+
+    & .row {
+        display: inline-flex;
+
+        & img {
+            border: 2px solid var(--cor-secundaria);
+            border-radius: 8px;
+            align-self: center;
+            margin-right: 20px;
+            height: 70px;
+            width: 70px;
+        }
+
+        & table {
+            border-collapse: collapse;
+            width: 5px;
+        }
+
+        & th {
+            font-weight: bold;
+            text-align: left;
+            min-width: 140px;
+            font-size: 10pt;
+        }
+
+        & td {
+            font-weight: normal;
+            text-align: right;
+            min-width: 140px;
+        }
     }
 }
 
@@ -342,47 +351,98 @@ header.segment-header {
     }
 }
 
-#bills details {
-    border: 2px solid var(--cor-principal);
-    border-radius: 10px;
-    margin-bottom: 10px;
-    padding: 15px;
+#bills {
+    grid-template-columns: repeat(3, 1fr);
+    display: grid;
+    gap: 8px 6px;
 
-    & summary { list-style: none; }
+    & details {
+        border: 2px solid var(--cor-principal);
+        border-radius: 10px;
+        padding: 15px;
 
-    & .month {
-        color: var(--cor-principal);
-        font-weight: bold;
-        font-size: 16px;
-    }
+        &:open {
+            grid-column: 1 / -1;
+        }
 
-    &:hover {
-        background-color: var(--cor-secundaria);
-        border-color: transparent;
-        color: var(--branco);
-        cursor: pointer;
+        & summary { list-style: none; }
 
         & .month {
+            color: var(--cor-principal);
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        &:hover {
+            background-color: var(--cor-secundaria);
+            border-color: transparent;
             color: var(--branco);
+            cursor: pointer;
+
+            & .month {
+                color: var(--branco);
+            }
+        }
+
+        & .reading-details {
+            width: fit-content;
+
+            & table { border-collapse: collapse; }
+
+            & th {
+                font-weight: bold;
+                text-align: left;
+                min-width: 140px;
+                font-size: 10pt;
+            }
+
+            & td {
+                font-weight: normal;
+                text-align: right;
+                min-width: 40px;
+            }
+        }
+    }
+}
+
+#register-form {
+    color: var(--cor-administrador);
+    flex-direction: column;
+    align-items: center;
+    display: flex;
+
+    & label {
+        margin-bottom: 20px;
+        font-size: 16px;
+
+        flex-direction: column;
+        font-weight: bold;
+        display: flex;
+        gap: 8px;
+
+        &:first-child {
+            margin-top: 30px;
         }
     }
 
-    & .reading-details {
-        width: fit-content;
+    & .numeros-medidor {
+        flex-direction: row;
+        margin-left: 0;
+        margin-top: 0;
+    }
 
-        & table { border-collapse: collapse; }
-
-        & th {
-            font-weight: bold;
-            text-align: left;
-            min-width: 140px;
-            font-size: 10pt;
-        }
-
-        & td {
-            font-weight: normal;
-            text-align: right;
-            min-width: 40px;
-        }
+    & input:not(.numero) {
+        font-family: monospace, 'Courier New', Courier;
+        outline: 2px none var(--cor-administrador-principal);
+        border: 2px solid var(--cor-administrador-principal);
+        background-color: var(--branco);
+        padding: 22px 20px 20px 20px;
+        letter-spacing: 7px;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 20px;
+        cursor: pointer;
+        height: 60px;
+        width: 20rem;
     }
 }

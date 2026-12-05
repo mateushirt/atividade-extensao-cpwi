@@ -1,7 +1,13 @@
 header.homepage-header {
     background-color: var(--cor-principal);
     padding: 50px 20px 20px 20px;
+    position: sticky;
+    height: auto;
     width: 100%;
+    left: 0;
+    top: 0;
+
+    &.admin-page { background-color: var(--cor-administrador-principal); }
 
     & * {
         display: inline-block;

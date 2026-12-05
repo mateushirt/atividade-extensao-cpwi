@@ -1,6 +1,5 @@
 // VERIFICAR: Jogar essas funções em arquivos .js separados, está virando um espaguete
 
-const meses_ano = [ 'jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez' ];
 const tariff_cents = 500;
 
 // Lê os dados do formulário de login
@@ -26,44 +25,11 @@ if (login_form_element) {
 }
 
 if(!sessionStorage.getItem("current_house") && !login_form_element) { location.href = 'login.html'; }
-const current_house_index = sessionStorage.getItem("current_house");
-const current_house_data = houses[current_house_index];
-const current_house_number = current_house_data.house_number;
-const current_house_name = current_house_data.house_name;
-const current_house_readings = current_house_data.readings;
-
-// Retira o logo da associação se identificar que está utilizando a imagem de placeholder (sem logo)
-const logo_element = document.querySelector('#logo');
-if(logo_element) {
-	if(logo_element.src.endsWith('img/placeholder.jpg')) { logo_element.style.display = 'none'; }
-	if(current_house_name === "ADMINISTRADOR" && current_house_number === 0) {
-		const home_buttons_element = document.getElementById('homepage-buttons');
-		home_buttons_element.innerHTML = `
-			<li class="homepage-button">
-				<a href="cadastro.html">
-					<img src="img/cadastro_casas.jpg" alt="">
-					<h2>Cadastro de Casas</h2>
-				</a>
-			</li>
-			<li class="homepage-button">
-				<a href="faturas_pendentes.html">
-					<img src="img/faturas_pendentes.jpg" alt="">
-					<h2>Faturas Pendentes</h2>
-				</a>
-			</li>
-			<li class="homepage-button">
-				<a href="leitura_manual.html">
-					<img src="img/leitura_manual.jpg" alt="">
-					<h2>Leitura Manual</h2>
-				</a>
-			</li>
-			<li class="homepage-button" onclick="localStorage.clear();">
-				<img src="img/limpar_localstorage.jpg" alt="" onclick="this.src='img/limpar_localstorage2.jpg'">
-				<h2>Limpar localStorage</h2>
-			</li>
-		`
-	}
-}
+const current_house_index = sessionStorage.getItem("current_house") ? sessionStorage.getItem("current_house") : undefined;
+const current_house_data = sessionStorage.getItem("current_house") ? houses[current_house_index] : undefined;
+const current_house_number = sessionStorage.getItem("current_house") ? current_house_data.house_number : undefined;
+const current_house_name = sessionStorage.getItem("current_house") ? current_house_data.house_name : undefined;
+const current_house_readings = sessionStorage.getItem("current_house") ? current_house_data.readings : undefined;
 
 const house_number_elements = document.querySelectorAll('.house_number');
 if (house_number_elements) { for (var i = 0; i < house_number_elements.length; i++) { house_number_elements[i].innerHTML = current_house_number; }}
@@ -146,6 +112,8 @@ if(input_elements) {
 	input_elements.forEach((input, index) => {
 		input.addEventListener('input', (event) => {
 			if (input.value.length >= input.maxLength && index + 1 < 4) { input_elements[index + 1].focus(); }
+
+			// VERIFICAR: validar se todos os campos estão preenchidos
 			
 			if (index == input_elements.length - 1 ||
 				input_elements[input_elements.length - 1].value >= 0 ||
@@ -156,126 +124,11 @@ if(input_elements) {
 	})
 }
 
-// Atualiza os dados do histórico
-const graph_element = document.querySelector('.bar-graph');
-const bills_element = document.querySelector('#bills');
-if(graph_element && bills_element) {
-	update_historic_info();
-	update_graph_info();
+function month_format(month) {
+	const meses_ano = [ 'jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez' ];
+	return `${meses_ano[month.slice(-2) - 1]}/${month.slice(0, 4)}`;
 }
 
-function update_historic_info() {
-	const readings = houses[current_house_index].readings;
-	const number_boxes_elements = document.querySelectorAll('.number-box');
-	const number_boxes_span_elements = [
-		number_boxes_elements[0].querySelector('span'),
-		number_boxes_elements[1].querySelector('span'),
-		number_boxes_elements[2].querySelector('span'),
-	];
-
-	number_boxes_span_elements[0].innerHTML = `${readings[readings.length - 1].consumption_m3} m³ ${readings[readings.length - 1].status === 'pending' ? '(em análise)' : ''}`;
-
-	var averange = 0;
-	for(var i = 0; i < readings.length; i++) { averange += readings[i].consumption_m3; }
-	averange /= readings.length;
-	number_boxes_span_elements[1].innerHTML = `${averange.toFixed(2).replace('.', ',')} m³`;
-
-	var greater = 0, greater_month = null;
-	for(var i = 0; i < readings.length; i++) {
-		if (readings[i].consumption_m3 > greater) {
-			greater = readings[i].consumption_m3;
-			greater_month = readings[i].month;
-		}
-	}
-	number_boxes_span_elements[2].innerHTML = month_format(greater_month);
-
-	if (readings.length > 0) { bills_element.innerHTML = ''; }
-
-	for(var i = (readings.length - 1); i >= 0; i--) {
-		var current = readings[i];
-		bills_element.innerHTML += `
-			<details>
-				<summary>
-					<span class="month">${month_format(current.month)} ${current.status == 'pending' ? '(em análise)' : ''}</span>
-				</summary>
-				
-				<div class="reading-details">
-					<hr>
-					<table>
-						<tr>
-							<th>Leitura</th>
-							<td>${current.hydrometer_numbers}</td>
-						</tr>
-						<tr>
-							<th>Consumo</th>
-							<td>${current.consumption_m3} m³</td>
-						</tr>
-						<tr>
-							<th>Valor</th>
-							<td>R$ ${current.value_cents / 100}</td>
-						</tr>
-					</table>
-				</div>
-			</details>
-		`;
-	}
-}
-
-function update_graph_info() {
-	const readings = houses[current_house_index].readings.slice(-6);
-	const total_months = readings.length;
-	var greater_reading_consumption = 0;
-	var greater_reading_month = 0;
-
-	var counter = 0;
-	for (var i = 0; i < total_months; i++) {
-		counter++;
-		if (counter > 6) { break; }
-		
-		var current = readings[i];
-
-		if (current.consumption_m3 > greater_reading_consumption) {
-			greater_reading_consumption = current.consumption_m3;
-			greater_reading_month = current.month;
-		}
-	}
-
-	if (total_months > 0) { graph_element.innerHTML = ''; }
-
-	counter = 0;
-	for (var i = 0; i < total_months; i++) {
-		counter++;
-		if (counter > 6) { break; }
-		
-		var current = readings[i];
-
-		var percent = 0;
-		if (current.month == greater_reading_month) { percent = 100; }
-		else { percent = (current.consumption_m3 / greater_reading_consumption) * 100 }
-
-		graph_element.innerHTML = `
-		<div class="data">
-			<span class="month">${month_format(current.month).slice(0, 3)}</span>
-			<div class="bar ${current.status != 'confirmed' ? 'pending' : ''}" style="--porcentagem: ${percent}%;"></div>
-			<span class="read">${current.consumption_m3} m³</span>
-		</div>
-	` + graph_element.innerHTML;
-	}
-
-	if (counter < 6) {
-		for (var i = 0; i < (6 - counter); i++) {
-			graph_element.innerHTML += `
-				<div class="data">
-					<span class="month">-</span>
-					<div class="bar" style="--porcentagem: 0%;"></div>
-					<span class="read">- m³</span>
-				</div>
-			`;
-		}
-	}
-}
-
-function month_format(month) { return `${meses_ano[month.slice(-2) - 1]}/${month.slice(0, 4)}`; }
 function currency_format(cents) { return (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
 
 // Envia os dados da leitura do hidrômetro para o localStorage
@@ -283,6 +136,8 @@ const reading_form_element = document.getElementById('reading-form');
 if (reading_form_element) {
 	reading_form_element.addEventListener('submit', (event) => {
 		event.preventDefault();
+
+		// VERIFICAR: validar se todos os campos foram realmente preenchidos e só então avançar. Caso não esteja, emitir mensagem de erro e dar break
 
 		const form_data = new FormData(reading_form_element);
 		const now = new Date();
@@ -310,14 +165,8 @@ if (reading_form_element) {
 		});
 
 		save_houses(houses);
-		
-		const hydrometer_number_element = document.getElementById('hydrometer-number');
-		const consumption_m3_element = document.getElementById('consumption-m3');
-		const bill_value_element = document.getElementById('bill-value');
-
-		hydrometer_number_element.innerHTML = hydrometer_numbers;
-		consumption_m3_element.innerHTML = consumption_m3;
-		bill_value_element.innerHTML = currency_format(value_cents);
+		update_reading_finish_page(hydrometer_numbers, consumption_m3, value_cents);
+		read_step(+1);
 	});
 }
 

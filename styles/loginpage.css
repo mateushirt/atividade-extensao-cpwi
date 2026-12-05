@@ -2,11 +2,13 @@
     color: var(--cor-principal);
     text-align: center;
     line-height: 0.8;
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    align-items: center;
+    margin: 3vh auto;
+
     justify-content: center;
+    flex-direction: row;
+    align-items: center;
+    display: flex;
+    gap: 10px;
 
     & h1 { font-size: 40px; }
     & img {
@@ -18,12 +20,15 @@
 #login-form {
     border: 2px solid var(--cor-principal);
     background-color: var(--branco);
+    transform: translateY(25vh);
     border-radius: 15px;
+    position: relative;
     max-width: 600px;
-    min-width: 400px;
+    min-width: 350px;
     padding: 50px 0;
     margin: 0 auto;
     width: 50vw;
+    z-index: 1;
 
     flex-direction: column;
     align-items: center;
@@ -58,13 +63,14 @@
 }
 
 .img {
+    transform: translateY(-40vh);
     text-align: center;
+    position: relative;
+    z-index: 0;
 
     & img {
-        margin: -5px auto;
-        max-width: 400px;
-        opacity: 60%;
-        width: 80vw;
+        min-width: 350px;
+        max-width: 30vw;
     }
 }
 
@@ -82,6 +88,7 @@ aside {
     background-color: var(--cor-principal);
     color: var(--branco);
     position: absolute;
+    z-index: 999;
     height: 100%;
     width: 100%;
 

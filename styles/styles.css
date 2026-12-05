@@ -6,9 +6,13 @@
     --cor-secundaria: #6788AE;
     --cor-terciaria: #888888;
 
-    --sucesso: #39a258;
-    --erro: #ec2525;
+    --cor-administrador-principal: #1D7E2F;
+    --cor-administrador-secundaria: #67AE77;
+
     --pendente: #AABBCC;
+    --sucesso: #39A258;
+    --erro: #EC2525;
+
     --branco: #F7F7F7;
     --preto: #222222;
     
@@ -48,6 +52,8 @@ button {
         color: var(--branco);
         border: none;
 
+        &.admin-page { background-color: var(--cor-administrador-principal); }
+
         &:focus-visible {
             outline: 2px dashed var(--branco);
             outline-offset: -4px;
@@ -61,6 +67,8 @@ button {
         &:hover {
             background-color: var(--cor-secundaria);
             cursor: pointer;
+
+            &.admin-page { background-color: var(--cor-administrador-secundaria); }
         }
     }
 
@@ -68,6 +76,11 @@ button {
         border: 1px solid var(--cor-principal);
         background-color: transparent;
         color: var(--cor-principal);
+
+        &.admin-page {
+            border-color: var(--cor-administrador-principal);
+            color: var(--cor-administrador-principal);
+        }
 
         &:focus-visible {
             outline: 2px dashed var(--cor-secundaria);
@@ -79,6 +92,8 @@ button {
             border-color: transparent;
             color: var(--branco);
             cursor: pointer;
+
+            &.admin-page { background-color: var(--cor-administrador-secundaria); }
         }
     }
 
@@ -86,5 +101,10 @@ button {
         background-color: #ECC;
         border: 2px solid #A88;
         color: #A88;
+    }
+
+    &.icon-button {
+        width: fit-content;
+        min-width: 0;
     }
 }
