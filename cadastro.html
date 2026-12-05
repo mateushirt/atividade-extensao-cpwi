@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="styles/styles.css">
     <link rel="stylesheet" href="styles/segment-style.css">
     <link rel="icon" href="img/icon.svg" type="image/svg">
-    <title>Cadastro de casas</title>
+    <title>Fatura | Cadastro de casas</title>
 
     <!-- Dados que vão ir ao localStorage -->
     <script src="scripts/dados.js"></script>
@@ -36,7 +36,7 @@
 		<form id="register-form">
             <label for="register-house-number-input">
                 Número da casa
-                <input type="number" name="register-house-number-input" id="register-house-number-input" min="0" max="999">
+                <input type="number" name="register-house-number-input" id="register-house-number-input" min="0" max="999" required>
             </label>
             
             <label for="register-house-name-input">
@@ -64,10 +64,19 @@
                 <button class="primary admin-page" type="submit">Cadastrar casa</button>
             </div>
         </form>
+
+        <div class="success-message" onclick="this.style.display='none';">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="35px" width="35px" fill="#F7F7F7"><path d="M10.6,16.6l7.05-7.05l-1.4-1.4L10.6,13.8L7.75,10.95l-1.4,1.4L10.6,16.6ZM12,22q-2.07,0-3.9-0.79q-1.82-0.79-3.17-2.14Q3.58,17.73 2.79,15.9T2,12Q2,9.92 2.79,8.1Q3.58,6.27 4.93,4.93Q6.28,3.57 8.1,2.79Q9.93,2 12,2t3.9,0.79t3.17,2.14q1.35,1.35 2.14,3.17Q22,9.92 22,12t-0.79,3.9t-2.14,3.17q-1.35,1.35-3.17,2.14T12,22Zm0-2q3.35,0 5.68-2.32T20,12T17.68,6.32T12,4T6.33,6.32T4,12t2.33,5.68T12,20Zm0-8Z"/></svg>
+            <div class="column">
+                <strong>Sucesso!</strong>
+                <p>Casa <span class="success-message-house-name"></span> cadastrada</p>
+            </div>
+        </div>
     </main>
 
     <script src="scripts/interaction.js"></script>
     <script src="scripts/localstorage.js"></script>
     <script src="scripts/update_info.js"></script>
+    <script src="scripts/forms.js"></script>
 </body>
 </html>

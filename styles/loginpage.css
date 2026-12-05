@@ -2,7 +2,7 @@
     color: var(--cor-principal);
     text-align: center;
     line-height: 0.8;
-    margin: 3vh auto;
+    margin: 10vmin auto 15vmin auto;
 
     justify-content: center;
     flex-direction: row;
@@ -20,7 +20,7 @@
 #login-form {
     border: 2px solid var(--cor-principal);
     background-color: var(--branco);
-    transform: translateY(25vh);
+    transform: translateY(15vh);
     border-radius: 15px;
     position: relative;
     max-width: 600px;
@@ -63,14 +63,13 @@
 }
 
 .img {
-    transform: translateY(-40vh);
+    transform: translateY(-48vh);
     text-align: center;
-    position: relative;
-    z-index: 0;
 
     & img {
+        max-width: 600px;
         min-width: 350px;
-        max-width: 30vw;
+        width: 50vw;
     }
 }
 

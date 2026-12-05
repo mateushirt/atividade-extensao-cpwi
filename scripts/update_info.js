@@ -72,7 +72,7 @@ function update_historic_info() {
 	for(var i = (readings.length - 1); i >= 0; i--) {
 		var current = readings[i];
 		bills_element.innerHTML += `
-			<details>
+			<details onclick="if (!event.target.closest('summary')) { this.open = false }" ${current.status == 'pending' ? 'class="pending"' : ''}>
 				<summary>
 					<span class="month">${month_format(current.month)} ${current.status == 'pending' ? '(em análise)' : ''}</span>
 				</summary>
@@ -161,4 +161,21 @@ function update_reading_finish_page(hydrometer_numbers, consumption_m3, value_ce
 	hydrometer_number_element.innerHTML = hydrometer_numbers;
 	consumption_m3_element.innerHTML = consumption_m3;
 	bill_value_element.innerHTML = currency_format(value_cents);
+}
+
+function update_progress_bar() {
+	const progress_bar_elements = document.querySelectorAll('.progress-bar > *');
+
+	for (var i = 0; i < progress_bar_elements.length; i++) {
+		if (i < current_step) {
+			progress_bar_elements[i].classList.replace('incomplete', 'complete');
+		} else { progress_bar_elements[i].classList.replace('complete', 'incomplete'); }
+	}
+}
+
+function update_register_page(house_name) {
+	const success_message_element = document.querySelector('.success-message');
+	const success_message_house_name_element = success_message_element.querySelector('.success-message-house-name');
+	success_message_element.style.display = 'flex';
+	success_message_house_name_element.innerHTML = house_name;
 }

@@ -352,20 +352,22 @@ img {
 }
 
 #bills {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-auto-flow: row dense;
+    grid-auto-rows: 4rem;
     display: grid;
     gap: 8px 6px;
-
+    
     & details {
         border: 2px solid var(--cor-principal);
         border-radius: 10px;
-        padding: 15px;
+        
+        &[open] { grid-row: span 2; }
 
-        &:open {
-            grid-column: 1 / -1;
+        & summary {
+            list-style: none;
+            padding: 15px 15px 0 15px;
         }
-
-        & summary { list-style: none; }
 
         & .month {
             color: var(--cor-principal);
@@ -386,6 +388,7 @@ img {
 
         & .reading-details {
             width: fit-content;
+            padding: 0 15px;
 
             & table { border-collapse: collapse; }
 
@@ -400,6 +403,19 @@ img {
                 font-weight: normal;
                 text-align: right;
                 min-width: 40px;
+            }
+        }
+
+        &.pending {
+            background: repeating-linear-gradient(45deg, transparent, transparent 5px, var(--pendente) 5px, var(--pendente) 10px);
+            text-shadow: 1px 1px 10px var(--branco);
+
+            &:hover {
+                background-color: var(--pendente);
+                color: var(--preto);
+                text-shadow: none;
+
+                & .month { color: var(--preto); }
             }
         }
     }
@@ -444,5 +460,34 @@ img {
         cursor: pointer;
         height: 60px;
         width: 20rem;
+    }
+}
+
+.success-message {
+    background-color: var(--sucesso);
+    transform: translate(3%, -700px);
+    padding: 25px 40px 0 15px;
+    word-wrap: break-word;
+    color: var(--branco);
+    border-radius: 8px;
+    width: fit-content;
+    line-height: .2;
+    opacity: .9;
+
+    flex-direction: row;
+    display: none;
+    gap: 15px;
+
+    & p {
+        line-height: 1.2;
+    }
+
+    & .column {
+        height: fit-content;
+    }
+
+    &:hover {
+        cursor: pointer;
+        opacity: .6;
     }
 }
