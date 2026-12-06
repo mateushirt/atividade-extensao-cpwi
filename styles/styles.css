@@ -85,6 +85,8 @@ button {
         &:focus-visible {
             outline: 2px dashed var(--cor-secundaria);
             outline-offset: -4px;
+
+            &:hover { outline-color: var(--branco); }
         }
 
         &:hover {
@@ -94,6 +96,51 @@ button {
             cursor: pointer;
 
             &.admin-page { background-color: var(--cor-administrador-secundaria); }
+        }
+    }
+
+    &.succcess-primary {
+        border: 1px solid var(--sucesso);
+        background-color: transparent;
+        color: var(--sucesso);
+
+        &.admin-page {
+            border-color: var(--cor-administrador-principal);
+            color: var(--cor-administrador-principal);
+        }
+
+        &:focus-visible {
+            outline: 2px dashed var(--cor-secundaria);
+            outline-offset: -4px;
+
+            &:hover { outline-color: var(--branco); }
+        }
+
+        &:hover {
+            background-color: var(--sucesso);
+            border-color: transparent;
+            color: var(--branco);
+            cursor: pointer;
+        }
+    }
+
+    &.critic-secondary {
+        border: 1px solid var(--erro);
+        background-color: transparent;
+        color: var(--erro);
+
+        &:focus-visible {
+            outline: 2px dashed var(--cor-secundaria);
+            outline-offset: -4px;
+            
+            &:hover { outline-color: var(--branco); }
+        }
+
+        &:hover {
+            background-color: var(--erro);
+            border-color: transparent;
+            color: var(--branco);
+            cursor: pointer;
         }
     }
 

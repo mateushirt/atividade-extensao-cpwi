@@ -7,6 +7,12 @@ if(bills_element) { update_historic_info(); }
 const logo_element = document.querySelector('#logo');
 if(logo_element) { update_homepage(); }
 
+const pending_bills_element = document.querySelector('#pending-bills');
+if(pending_bills_element) { update_pending_bills(); }
+
+const pending_payments_element = document.querySelector('#pending-payments');
+if(pending_payments_element) { update_pending_payments(); }
+
 function update_homepage() {
 	if(logo_element.src.endsWith('img/placeholder.jpg')) { logo_element.style.display = 'none'; }
 
@@ -34,7 +40,7 @@ function update_homepage() {
 					<h2>Leitura Manual</h2>
 				</a>
 			</li>
-			<li class="homepage-button" onclick="localStorage.clear();">
+			<li class="homepage-button" onclick="localStorage.clear();" hidden>
 				<img src="img/limpar_localstorage.jpg" alt="" onclick="this.src='img/limpar_localstorage2.jpg'">
 				<h2>Limpar localStorage</h2>
 			</li>
@@ -134,7 +140,7 @@ function update_graph_info() {
 		graph_element.innerHTML = `
 		<div class="data">
 			<span class="month">${month_format(current.month).slice(0, 3)}</span>
-			<div class="bar ${current.status != 'confirmed' ? 'pending' : ''}" style="--porcentagem: ${percent}%;"></div>
+			<div class="bar${current.status == 'pending' ? ' pending' : ''}" style="--porcentagem: ${percent}%;"></div>
 			<span class="read">${current.consumption_m3} m³</span>
 		</div>
 	` + graph_element.innerHTML;
@@ -178,4 +184,129 @@ function update_register_page(house_name) {
 	const success_message_house_name_element = success_message_element.querySelector('.success-message-house-name');
 	success_message_element.style.display = 'flex';
 	success_message_house_name_element.innerHTML = house_name;
+}
+
+function update_pending_bills() {
+	pending_bills_element.innerHTML = '';
+
+	for(var i = 1; i < houses.length; i++) {
+		var selected_house_number = houses[i].house_number;
+		var selected_house_name = houses[i].house_name;
+		var selected_house_readings = houses[i].readings;
+
+		for (var j = 0; j < selected_house_readings.length; j++) {
+			var month = selected_house_readings[j].month;
+			var consumption_m3 = selected_house_readings[j].consumption_m3;
+			var status = selected_house_readings[j].status;
+			var hydrometer_numbers = selected_house_readings[j].hydrometer_numbers;
+			var value_cents = selected_house_readings[j].value_cents;
+
+			if (status != "pending") { continue; }
+
+			pending_bills_element.innerHTML += `
+				<div class="pending-bill">
+                    <div class="month">${month_format(month)}</div>
+                    <div class="house-info">
+                        <span class="house_number">${selected_house_number}</span>
+                        (<span class="house_name">${selected_house_name}</span>)
+                    </div>
+
+                    <table class="reading">
+                        <tr>
+                            <th>Leitura</th>
+                            <td><span class="hydrometer-number">${hydrometer_numbers}</span></td>
+                        </tr>
+                        <tr>
+                            <th>Consumo</th>
+                            <td><span class="consumption-m3">${consumption_m3}</span> m³</td>
+                        </tr>
+                        <tr>
+                            <th>Valor</th>
+                            <td><span class="bill-value">${currency_format(value_cents)}</span></td>
+                        </tr>
+                    </table>
+
+                    <div class="button-row">
+                        <button class="critic-secondary icon-button" onclick="reprove_bill(${i}, ${j});">Reprovar</button>
+                        <button class="secondary icon-button" onclick="alert('Em desenvolvimento');">Editar</button>
+                        <button class="primary icon-button" onclick="approve_bill(${i}, ${j});">Aprovar</button>
+                    </div>
+                </div>
+			`;
+		}
+	}
+}
+
+function update_pending_payments() {
+	pending_payments_element.innerHTML = '';
+
+	for(var i = 1; i < houses.length; i++) {
+		var selected_house_number = houses[i].house_number;
+		var selected_house_name = houses[i].house_name;
+		var selected_house_readings = houses[i].readings;
+
+		for (var j = 0; j < selected_house_readings.length; j++) {
+			var month = selected_house_readings[j].month;
+			var consumption_m3 = selected_house_readings[j].consumption_m3;
+			var status = selected_house_readings[j].status;
+			var hydrometer_numbers = selected_house_readings[j].hydrometer_numbers;
+			var value_cents = selected_house_readings[j].value_cents;
+
+			if (status != 'confirmed') { continue; }
+
+			pending_payments_element.innerHTML += `
+				<div class="pending-bill">
+                    <div class="month">${month_format(month)}</div>
+                    <div class="house-info">
+						${selected_house_name != null ? `
+							<span class="house_name">${selected_house_name}</span>
+							<span class="house_number">(Casa ${selected_house_number})</span>
+							` :
+							`<span class="house_name">Casa ${selected_house_number}</span>`
+						}
+                    </div>
+
+                    <table class="reading">
+                        <tr>
+                            <th>Leitura</th>
+                            <td><span class="hydrometer-number">${hydrometer_numbers}</span></td>
+                        </tr>
+                        <tr>
+                            <th>Consumo</th>
+                            <td><span class="consumption-m3">${consumption_m3}</span> m³</td>
+                        </tr>
+                        <tr>
+                            <th>Valor</th>
+                            <td><span class="bill-value">${currency_format(value_cents)}</span></td>
+                        </tr>
+                    </table>
+
+                    <div class="button-row">
+                        <button class="succcess-primary icon-button" onclick="mark_bill_as_paid(${i}, ${j});">Marcar como pago</button>
+                    </div>
+                </div>
+			`;
+		}
+	}
+}
+
+function approve_bill(house_index, reading_index) {
+	houses[house_index].readings[reading_index].status = 'confirmed';
+	
+	save_houses(houses);
+	update_pending_bills();
+}
+
+function reprove_bill(house_index, reading_index) {
+	houses[house_index].readings.splice(reading_index, 1);
+	
+	save_houses(houses);
+	update_pending_bills();
+}
+
+function mark_bill_as_paid(house_index, reading_index) {
+	houses[house_index].readings[reading_index].status = 'paid';
+
+	save_houses(houses);
+	update_pending_payments();
 }

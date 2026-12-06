@@ -251,6 +251,7 @@ img {
     margin: 20px auto;
     max-width: 89vw;
     padding: 15px;
+
     flex-grow: 1;
     
     & h3 {
@@ -489,5 +490,52 @@ img {
     &:hover {
         cursor: pointer;
         opacity: .6;
+    }
+}
+
+#pending-bills, #pending-payments {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+    grid-auto-flow: row dense;
+    display: grid;
+    gap: 8px 6px;
+
+    & .pending-bill {
+        border: 2px solid var(--cor-principal);
+        border-radius: 8px;
+        padding: 10px;
+
+        & .month { font-weight: bold; }
+
+        & img {
+            border: 1px solid var(--cor-principal);
+            border-radius: 8px;
+            height: 180px;
+            width: 300px;
+        }
+
+        & table.reading {
+            border-collapse: collapse;
+            margin: 10px 0;
+            width: 100%;
+
+            & th {
+                font-weight: bold;
+                text-align: left;
+                min-width: 140px;
+                font-size: 10pt;
+            }
+
+            & td {
+                font-weight: normal;
+                text-align: right;
+                min-width: 140px;
+            }
+        }
+
+        & .button-row {
+            justify-content: flex-end;
+            display: flex;
+            gap: 8px;
+        }
     }
 }
