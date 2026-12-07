@@ -53,7 +53,7 @@ const houses_data = [
 			{ "month": "2026-08", "hydrometer_numbers": "2430", "consumption_m3": 11, "value_cents": 5500, "status": "paid", "photo": null },
 			{ "month": "2026-09", "hydrometer_numbers": "2443", "consumption_m3": 13, "value_cents": 6500, "status": "paid", "photo": null },
 			{ "month": "2026-10", "hydrometer_numbers": "2460", "consumption_m3": 17, "value_cents": 8500, "status": "paid", "photo": null },
-			{ "month": "2026-11", "hydrometer_numbers": "2480", "consumption_m3": 20, "value_cents": 10000, "status": "confirmed", "photo": null }
+			{ "month": "2026-11", "hydrometer_numbers": "2480", "consumption_m3": 20, "value_cents": 10000, "status": "paid", "photo": null }
 		]
 	},
 	{

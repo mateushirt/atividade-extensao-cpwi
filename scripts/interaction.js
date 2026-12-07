@@ -19,10 +19,13 @@ if (house_name_elements) {
 
 // Atualiza os passos para realizar a leitura do hidrômetro
 let current_step = 1;
+let manual_house_index = -1;
+
 function read_step(steps) {
-	if (current_step + steps > 0) { current_step += steps; }
-	
 	const steps_on_page = document.querySelectorAll('.step');
+	const next_step = current_step + steps;
+	if (next_step < 1 || next_step > steps_on_page.length) { return; }
+	current_step = next_step;
 
 	for (var i = 0; i < steps_on_page.length; i++) {
 		steps_on_page[i].style.display = 'none';
@@ -34,14 +37,40 @@ function read_step(steps) {
 	update_progress_bar();
 }
 
-function update_step_info (max_step) {
-	const names = [`Passo ${current_step} de ${max_step - 1} - Número do hidrômetro`, `Passo ${current_step} de ${max_step - 1} - Envio da foto`, 'Finalização - leitura completa'];
-	const step_info_element = document.querySelector('.step-info');
+function update_step_info(max_step) {
+	const manual_reading = document.getElementById('manual-reading-form') !== null;
 
+	const names = [
+		`Passo ${current_step} de ${max_step - 1} - Número do hidrômetro`,
+		`Passo ${current_step} de ${max_step - 1} - Envio da foto`,
+		'Finalização - leitura completa'
+	];
+	if (manual_reading) { names.unshift(`Passo ${current_step} de ${max_step - 1} - Identificação da casa`); }
+	const step_info_element = document.querySelector('.step-info');
+	
 	step_info_element.textContent = names[current_step - 1];
 
-	if (current_step == max_step) {
-		document.querySelector('.progress-bar').style.display = 'none';
+	if (current_step == max_step) { document.querySelector('.progress-bar').style.display = 'none'; }
+}
+
+function identify_house() {
+	const house_number_input_element = document.getElementById('house-number-input');
+	const house_identification_name_element = document.getElementById('house-identification-name');
+	const next_step_button_element = document.querySelector('.step.identification button.primary');
+	const input_value = house_number_input_element.value;
+
+	next_step_button_element.disabled = true;
+	manual_house_index = -1;
+
+	house_identification_name_element.innerHTML = 'Casa não identificada ou cadastrada';
+
+	for (var i = 1; i < houses.length; i++) {
+		if (houses[i].house_number == input_value) {
+			house_identification_name_element.innerHTML = `Casa identificada${houses[i].house_name ? ': ' + houses[i].house_name : ""}`;
+			next_step_button_element.disabled = false;
+			manual_house_index = i;
+			break;
+		}
 	}
 }
 

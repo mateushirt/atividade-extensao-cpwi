@@ -41,8 +41,9 @@ if(reading_label_element && reading_input_element) {
 
 		reading_label_element.style.backgroundImage = `url('${reading_file_link}')`;
 
-		document.querySelector('#reading-image').src = `${reading_file_link}`;
-		document.querySelectorAll('.primary')[1].disabled = false;
+		const reading_image_element = document.querySelector('#reading-image');
+		if (reading_image_element) { reading_image_element.src = `${reading_file_link}`; }
+		document.querySelector('.step.picture button[type="submit"]').disabled = false;
 	})
 }
 
@@ -85,6 +86,52 @@ if (reading_form_element) {
 	});
 }
 
+// Envia os dados da leitura manual para o localStorage
+const manual_reading_form_element = document.getElementById('manual-reading-form');
+if (manual_reading_form_element) {
+	const house_number_input_element = document.getElementById('house-number-input');
+	house_number_input_element.addEventListener('input', () => {
+		identify_house();
+	});
+
+	manual_reading_form_element.addEventListener('submit', (event) => {
+		event.preventDefault();
+
+		// VERIFICAR: validar se todos os campos foram realmente preenchidos e só então avançar. Caso não esteja, emitir mensagem de erro e dar break
+
+		const form_data = new FormData(manual_reading_form_element);
+		const now = new Date();
+		const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+		const hydrometer_numbers = `${
+			Number(form_data.get('number-1-input')[0])}${
+			Number(form_data.get('number-2-input')[0])}${
+			Number(form_data.get('number-3-input')[0])}${
+			Number(form_data.get('number-4-input')[0])
+		}`;
+		const house_data = houses[manual_house_index];
+		const last_reading = house_data.readings[house_data.readings.length - 1];
+		const previous_reading = last_reading ? Number(last_reading.hydrometer_numbers) : Number(house_data.initial_reading);
+		const consumption_m3 = hydrometer_numbers - previous_reading;
+		const value_cents = consumption_m3 * tariff_cents;
+		const photo = null; // form_data.get('input-reading-picture');
+		
+		house_data.readings.push({
+			"month": month,
+			"hydrometer_numbers": hydrometer_numbers,
+			"consumption_m3": consumption_m3,
+			"value_cents": value_cents,
+			"status": "confirmed",
+			"photo": photo,
+		});
+
+		save_houses(houses);
+		document.querySelector('.step.finished .house_name').innerHTML = house_data.house_name ?? `Casa ${house_data.house_number}`;
+		update_reading_finish_page(hydrometer_numbers, consumption_m3, value_cents);
+		read_step(+1);
+	});
+}
+
 // Essa função é a que faz os inputs "pularem" de um para o outro ao digitar um valor na hora de fazer a medição
 const input_elements = document.querySelectorAll('.numero[type=\'number\']');
 if(input_elements) {
@@ -94,11 +141,11 @@ if(input_elements) {
 
 			// VERIFICAR: validar se todos os campos estão preenchidos
 			
-			if (index == input_elements.length - 1 ||
-				input_elements[input_elements.length - 1].value >= 0 ||
-				input_elements[input_elements.length - 1].value != ''){
-				document.querySelectorAll('.primary')[0].disabled = false;
-			}
+			var all_filled = true;
+			for (var i = 0; i < input_elements.length; i++) { if (input_elements[i].value === '') { all_filled = false; } }
+
+			const next_step_button_element = document.querySelector('.step.read button.primary');
+			if (next_step_button_element) { next_step_button_element.disabled = !all_filled; }
 		})
 	})
 }

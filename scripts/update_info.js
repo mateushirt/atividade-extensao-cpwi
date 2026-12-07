@@ -50,6 +50,8 @@ function update_homepage() {
 
 function update_historic_info() {
 	const readings = houses[current_house_index].readings;
+	if (readings.length === 0) { return; }
+
 	const number_boxes_elements = document.querySelectorAll('.number-box');
 	const number_boxes_span_elements = [
 		number_boxes_elements[0].querySelector('span'),
@@ -59,16 +61,18 @@ function update_historic_info() {
 
 	number_boxes_span_elements[0].innerHTML = `${readings[readings.length - 1].consumption_m3} m³ ${readings[readings.length - 1].status === 'pending' ? '(em análise)' : ''}`;
 
+	const last_six_readings = readings.slice(-6);
 	var averange = 0;
-	for(var i = 0; i < readings.length; i++) { averange += readings[i].consumption_m3; }
-	averange /= readings.length;
+	for(var i = 0; i < last_six_readings.length; i++) { averange += last_six_readings[i].consumption_m3; }
+	averange /= last_six_readings.length;
 	number_boxes_span_elements[1].innerHTML = `${averange.toFixed(2).replace('.', ',')} m³`;
 
-	var greater = 0, greater_month = null;
-	for(var i = 0; i < readings.length; i++) {
-		if (readings[i].consumption_m3 > greater) {
-			greater = readings[i].consumption_m3;
-			greater_month = readings[i].month;
+	var greater = last_six_readings[0].consumption_m3;
+	var greater_month = last_six_readings[0].month;
+	for(var i = 0; i < last_six_readings.length; i++) {
+		if (last_six_readings[i].consumption_m3 > greater) {
+			greater = last_six_readings[i].consumption_m3;
+			greater_month = last_six_readings[i].month;
 		}
 	}
 	number_boxes_span_elements[2].innerHTML = month_format(greater_month);
@@ -107,6 +111,8 @@ function update_historic_info() {
 
 function update_graph_info() {
 	const readings = houses[current_house_index].readings.slice(-6);
+	if (readings.length === 0) { return; }
+
 	const total_months = readings.length;
 	var greater_reading_consumption = 0;
 	var greater_reading_month = 0;
@@ -164,9 +170,9 @@ function update_reading_finish_page(hydrometer_numbers, consumption_m3, value_ce
 	const consumption_m3_element = document.getElementById('consumption-m3');
 	const bill_value_element = document.getElementById('bill-value');
 
-	hydrometer_number_element.innerHTML = hydrometer_numbers;
-	consumption_m3_element.innerHTML = consumption_m3;
-	bill_value_element.innerHTML = currency_format(value_cents);
+	if(hydrometer_number_element) { hydrometer_number_element.innerHTML = hydrometer_numbers; }
+	if(consumption_m3_element) { consumption_m3_element.innerHTML = consumption_m3; }
+	if(bill_value_element) { bill_value_element.innerHTML = currency_format(value_cents); }
 }
 
 function update_progress_bar() {
@@ -187,7 +193,13 @@ function update_register_page(house_name) {
 }
 
 function update_pending_bills() {
-	pending_bills_element.innerHTML = '';
+	var first_card = true;
+	pending_bills_element.innerHTML = `
+		<div class="no-content">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="40px" width="40px" fill="#444444"><path d="M12.28,19q0.3-0.02 0.51-0.24T13,18.25q0-0.35-0.22-0.56T12.2,17.5q-1.03,0.07-2.18-0.56T8.58,14.63q-0.05-0.28-0.26-0.45T7.83,14q-0.35,0-0.58,0.26Q7.03,14.53 7.1,14.88q0.42,2.27 2,3.25T12.28,19ZM6.29,19.65Q4,17.3 4,13.8q0-2.5 1.99-5.44Q7.98,5.43 12,2q4.03,3.43 6.01,6.36T20,13.8q0,3.5-2.29,5.85T12,22q-3.42,0-5.71-2.35ZM16.3,18.24Q18,16.48 18,13.8q0-1.82-1.51-4.13Q14.98,7.38 12,4.65Q9.03,7.38 7.51,9.67Q6,11.98 6,13.8q0,2.68 1.7,4.44T12,20t4.3-1.76ZM12,12Z"/></svg>
+			<p>Hum, parece que não há leituras ainda</p>
+		</div>
+	`;
 
 	for(var i = 1; i < houses.length; i++) {
 		var selected_house_number = houses[i].house_number;
@@ -202,13 +214,18 @@ function update_pending_bills() {
 			var value_cents = selected_house_readings[j].value_cents;
 
 			if (status != "pending") { continue; }
+			if (first_card) { pending_bills_element.innerHTML = ''; first_card = false; }
 
 			pending_bills_element.innerHTML += `
 				<div class="pending-bill">
                     <div class="month">${month_format(month)}</div>
                     <div class="house-info">
-                        <span class="house_number">${selected_house_number}</span>
-                        (<span class="house_name">${selected_house_name}</span>)
+						${selected_house_name != null ? `
+							<span class="house_name">${selected_house_name}</span>
+							<span class="house_number">(Casa ${selected_house_number})</span>
+							` :
+							`<span class="house_name">Casa ${selected_house_number}</span>`
+						}
                     </div>
 
                     <table class="reading">
@@ -238,7 +255,13 @@ function update_pending_bills() {
 }
 
 function update_pending_payments() {
-	pending_payments_element.innerHTML = '';
+	var first_card = true;
+	pending_payments_element.innerHTML = `
+		<div class="no-content">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="40px" width="40px" fill="#444444"><path d="M12.28,19q0.3-0.02 0.51-0.24T13,18.25q0-0.35-0.22-0.56T12.2,17.5q-1.03,0.07-2.18-0.56T8.58,14.63q-0.05-0.28-0.26-0.45T7.83,14q-0.35,0-0.58,0.26Q7.03,14.53 7.1,14.88q0.42,2.27 2,3.25T12.28,19ZM6.29,19.65Q4,17.3 4,13.8q0-2.5 1.99-5.44Q7.98,5.43 12,2q4.03,3.43 6.01,6.36T20,13.8q0,3.5-2.29,5.85T12,22q-3.42,0-5.71-2.35ZM16.3,18.24Q18,16.48 18,13.8q0-1.82-1.51-4.13Q14.98,7.38 12,4.65Q9.03,7.38 7.51,9.67Q6,11.98 6,13.8q0,2.68 1.7,4.44T12,20t4.3-1.76ZM12,12Z"/></svg>
+			<p>Hum, parece que não há leituras ainda</p>
+		</div>
+	`;
 
 	for(var i = 1; i < houses.length; i++) {
 		var selected_house_number = houses[i].house_number;
@@ -253,6 +276,7 @@ function update_pending_payments() {
 			var value_cents = selected_house_readings[j].value_cents;
 
 			if (status != 'confirmed') { continue; }
+			if (first_card) { pending_payments_element.innerHTML = ''; first_card = false; }
 
 			pending_payments_element.innerHTML += `
 				<div class="pending-bill">

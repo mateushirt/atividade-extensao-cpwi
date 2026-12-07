@@ -29,10 +29,10 @@ header.segment-header {
     & div.segment-info {
         margin: 0 0 0 20px;
         
-        & * {
-            line-height: 1.3;
-            display: flex;
-        }
+        flex-direction: column;
+        display: flex;
+        
+        & * { line-height: 1.3; }
 
         & span.step-title {
             margin-bottom: 4px;
@@ -71,6 +71,47 @@ img {
 }
 
 .step { margin-top: 15px; }
+
+.step.identification {
+    & p, & span {
+        width: fit-content;
+        max-width: 80vw;
+        font-size: 14pt;
+        margin: 0 auto;
+    }
+
+    & span {
+        text-align: center;
+        display: block;
+    }
+    
+    & label {
+        margin: 0 auto 20px auto;
+        width: fit-content;
+        font-weight: bold;
+        font-size: 16px;
+
+        flex-direction: column;
+        display: flex;
+        gap: 8px;
+    }
+
+    & input {
+        font-family: monospace, 'Courier New', Courier;
+        outline: 2px none var(--cor-secundaria);
+        border: 2px solid var(--cor-principal);
+        background-color: var(--branco);
+        padding: 22px 20px 20px 20px;
+        letter-spacing: 7px;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 20px;
+        max-width: 90vw;
+        cursor: pointer;
+        height: 60px;
+        width: 20rem;
+    }
+}
 
 .step.read {
     & p {
@@ -170,7 +211,9 @@ img {
         width: 80vw;
 
         & span {
-            font-size: 60px;
+            margin-bottom: 50px !important;
+            font-size: 16px;
+            display: block;
         }
 
         & h2 {
@@ -276,11 +319,12 @@ img {
     flex-wrap: nowrap;
     display: flex;
     flex-grow: 1;
-    gap: 20px;
+    gap: 8px;
 
     & h3 {
         font-weight: normal;
         font-size: 14px;
+        margin: 6px 0 4px 0;
     }
 
     & span {
@@ -352,7 +396,7 @@ img {
     }
 }
 
-#bills {
+#bills:not(:has(.no-content)) {
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     grid-auto-flow: row dense;
     grid-auto-rows: 4rem;
@@ -419,6 +463,18 @@ img {
                 & .month { color: var(--preto); }
             }
         }
+    }
+}
+
+.no-content {
+    text-align: center;
+    padding: 60px;
+
+    grid-column: 1 / -1;
+
+    & p {
+        width: 170px;
+        margin: 0 auto;
     }
 }
 
