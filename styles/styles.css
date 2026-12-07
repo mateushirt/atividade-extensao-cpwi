@@ -155,3 +155,18 @@ button {
         min-width: 0;
     }
 }
+
+input:not(.numero):focus-visible {
+    outline: 2px dashed var(--cor-principal) !important;
+    outline-offset: 2px;
+}
+
+a:has(svg):focus-visible {
+    outline: none;
+
+    & svg {
+        outline: 2px dashed var(--branco);
+        outline-offset: 8px;
+        border-radius: 5px;
+    }
+}

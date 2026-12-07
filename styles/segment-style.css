@@ -412,6 +412,15 @@ img {
         & summary {
             list-style: none;
             padding: 15px 15px 0 15px;
+
+            &:focus-visible  {
+                outline: none;
+            }
+        }
+
+        &:has(summary:focus-visible) {
+            outline: 2px dashed var(--cor-principal);
+            outline-offset: -6px;
         }
 
         & .month {
@@ -522,6 +531,35 @@ img {
 
 .success-message {
     background-color: var(--sucesso);
+    transform: translate(3%, -700px);
+    padding: 25px 40px 0 15px;
+    word-wrap: break-word;
+    color: var(--branco);
+    border-radius: 8px;
+    width: fit-content;
+    line-height: .2;
+    opacity: .9;
+
+    flex-direction: row;
+    display: none;
+    gap: 15px;
+
+    & p {
+        line-height: 1.2;
+    }
+
+    & .column {
+        height: fit-content;
+    }
+
+    &:hover {
+        cursor: pointer;
+        opacity: .6;
+    }
+}
+
+.error-message {
+    background-color: var(--erro);
     transform: translate(3%, -700px);
     padding: 25px 40px 0 15px;
     word-wrap: break-word;

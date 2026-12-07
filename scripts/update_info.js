@@ -185,11 +185,21 @@ function update_progress_bar() {
 	}
 }
 
-function update_register_page(house_name) {
+function update_register_page(house_name, id) {
 	const success_message_element = document.querySelector('.success-message');
-	const success_message_house_name_element = success_message_element.querySelector('.success-message-house-name');
-	success_message_element.style.display = 'flex';
-	success_message_house_name_element.innerHTML = house_name;
+	const error_message_element = document.querySelector('.error-message');
+
+	if (id == 0) {
+		const success_message_house_name_element = success_message_element.querySelector('.success-message-house-name');
+		error_message_element.style.display = 'none';
+		success_message_element.style.display = 'flex';
+		success_message_house_name_element.innerHTML = house_name;
+	}
+
+	if (id == 1) {
+		success_message_element.style.display = 'none';
+		error_message_element.style.display = 'flex';
+	}
 }
 
 function update_pending_bills() {
@@ -245,7 +255,7 @@ function update_pending_bills() {
 
                     <div class="button-row">
                         <button class="critic-secondary icon-button" onclick="reprove_bill(${i}, ${j});">Reprovar</button>
-                        <button class="secondary icon-button" onclick="alert('Em desenvolvimento');">Editar</button>
+                        <!--<button class="secondary icon-button" onclick="alert('Em desenvolvimento');">Editar</button>-->
                         <button class="primary icon-button" onclick="approve_bill(${i}, ${j});">Aprovar</button>
                     </div>
                 </div>
@@ -319,6 +329,7 @@ function approve_bill(house_index, reading_index) {
 	
 	save_houses(houses);
 	update_pending_bills();
+	update_pending_payments();
 }
 
 function reprove_bill(house_index, reading_index) {

@@ -30,7 +30,7 @@ header.homepage-header {
     & .logout-button a svg {
         color: var(--branco);
         font-size: 22pt;
-        position: absolute; /* VERIFICAR: Mudar para não ser absolute */
+        position: absolute;
         right: 45px;
         top: 60px;
     }

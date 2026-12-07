@@ -53,8 +53,6 @@ if (reading_form_element) {
 	reading_form_element.addEventListener('submit', (event) => {
 		event.preventDefault();
 
-		// VERIFICAR: validar se todos os campos foram realmente preenchidos e só então avançar. Caso não esteja, emitir mensagem de erro e dar break
-
 		const form_data = new FormData(reading_form_element);
 		const now = new Date();
 		const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -96,9 +94,7 @@ if (manual_reading_form_element) {
 
 	manual_reading_form_element.addEventListener('submit', (event) => {
 		event.preventDefault();
-
-		// VERIFICAR: validar se todos os campos foram realmente preenchidos e só então avançar. Caso não esteja, emitir mensagem de erro e dar break
-
+		
 		const form_data = new FormData(manual_reading_form_element);
 		const now = new Date();
 		const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -138,8 +134,6 @@ if(input_elements) {
 	input_elements.forEach((input, index) => {
 		input.addEventListener('input', (event) => {
 			if (input.value.length >= input.maxLength && index + 1 < 4) { input_elements[index + 1].focus(); }
-
-			// VERIFICAR: validar se todos os campos estão preenchidos
 			
 			var all_filled = true;
 			for (var i = 0; i < input_elements.length; i++) { if (input_elements[i].value === '') { all_filled = false; } }
@@ -159,6 +153,18 @@ if (register_form_element) {
 
 		const house_number = Number(form_data.get('register-house-number-input'));
 		const house_name = form_data.get('register-house-name-input');
+
+		var already_registered = false;
+		for (var i = 1; i < houses.length; i++) {
+			if(houses[i].house_name == house_name || houses[i].house_number == house_number || house_number == 0) {
+				already_registered = true;
+				update_register_page(house_name, 1);
+				break;
+			}
+		}
+
+		if (already_registered) { return; }
+
 		const house_password = form_data.get('register-password-input');
 		const house_initial_reading = `${
 			Number(form_data.get('number-1-input')[0])}${
@@ -177,6 +183,6 @@ if (register_form_element) {
 
 		save_houses(houses);
 		register_form_element.reset();
-		update_register_page(house_name);
+		update_register_page(house_name, 0);
 	})
 }
